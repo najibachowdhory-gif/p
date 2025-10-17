@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Happy Birthday — My Dearest</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#24124f;
+  --bg2:#6b2fb0;
+  --bg3:#3a0ca3;
+}
+body{
+  margin:0;
+  font-family:"Press Start 2P", monospace;
+  background: linear-gradient(135deg,var(--bg1),var(--bg2),var(--bg3));
+  color:#fff;
+  overflow:hidden;
+}
+.center{ position:relative; height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; text-align:center; }
+.cursor{ font-size:16px; color:#fff; animation: blink .9s steps(1) infinite; margin-left:2px;}
+@keyframes blink{ 0%,45%{opacity:1} 45.01%,100%{opacity:0} }
+.typewriter-glow{ animation: glow 2s ease-in-out infinite alternate; }
+@keyframes glow{ from{ text-shadow:0 0 5px #fff, 0 0 10px #8e24aa, 0 0 20px #42a5f5 } to{ text-shadow:0 0 2px #fff, 0 0 5px #8e24aa, 0 0 10px #42a5f5 } }
+#enterBtn{ display:none; border:2px solid rgba(255,255,255,0.95); background:transparent; color:#fff; padding:10px 18px; cursor:pointer; font-size:11px; font-family:"Press Start 2P"; transition:transform .12s, background .12s; }
+#enterBtn:hover{ transform: translateY(-3px); background: rgba(255,255,255,0.06) }
+
+/* Cake */
+.cake{ position:relative; z-index:3; margin-top:6px; }
+.tier{ margin:6px auto; border:3px solid rgba(255,255,255,0.95); border-radius:3px; box-shadow: inset 0 -4px 0 rgba(0,0,0,0.18); }
+.tier.bottom{ width:260px; height:60px; background:#ff3f63; }
+.tier.middle{ width:190px; height:48px; background:#ff6b8b; }
+.tier.top{ width:120px; height:36px; position:relative; background:#ff95b3; }
+.candle{ position:absolute; width:8px; height:20px; border-radius:1px; top:-20px; border:1px solid rgba(255,255,255,0.95); background:#ffd; }
+.flame{ width:6px; height:10px; position:absolute; top:-10px; left:1px; border-radius:2px; background: radial-gradient(circle at 30% 30%, #fff 8%, #ffd54d 40%, #ff6f00 60%); box-shadow:0 0 8px rgba(255,190,60,0.95); animation: flameF 0.64s infinite; }
+@keyframes flameF{ 0%{transform:scale(1)} 50%{transform:scale(1.06)} 100%{transform:scale(1)} }
+.smoke{ position:absolute; left:50%; transform:translateX(-50%); top:-20px; animation: smokeUp 3s ease-out forwards; }
+.smoke div{ width:12px; height:8px; background:rgba(255,255,255,0.6); border-radius:50%; margin:4px auto; }
+@keyframes smokeUp{ to{ transform:translate(-50%,-88px) scale(1.5); opacity:0 } }
+
+/* Paper */
+.paperWrap{
+  z-index:3;
+  width:92%;
+  max-width:560px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+  animation: floatSway 6s ease-in-out infinite;
+}
+@keyframes floatSway{
+  0%{ transform: translateY(0px) rotate(-1deg); }
+  25%{ transform: translateY(-4px) rotate(1deg); }
+  50%{ transform: translateY(0px) rotate(-1deg); }
+  75%{ transform: translateY(4px) rotate(1deg); }
+  100%{ transform: translateY(0px) rotate(-1deg); }
+}
+.paper{
+  width:100%;
+  height:450px;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255,255,255,0) 0px,
+      rgba(255,255,255,0) 20px,
+      rgba(167,208,255,0.22) 20px,
+      rgba(167,208,255,0.22) 21px
+    ),
+    linear-gradient(180deg, #fffefc, #fdfaf6);
+  border-radius:8px;
+  padding:28px 22px 22px 36px;
+  position:relative;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.35);
+  color:#001;
+  font-family:"Courier New", monospace;
+  white-space:pre-wrap;
+  overflow:auto;
+  transform-origin: top center;
+  animation: unfoldPaper 600ms ease forwards;
+}
+.paper::before, .paper::after{
+  content: '💖✨';
+  position:absolute;
+  font-size:16px;
+  opacity:0.6;
+}
+.paper::before{ top:8px; left:12px; }
+.paper::after{ top:8px; right:12px; }
+.paper .washi{
+  position:absolute;
+  top:0;
+  left:10px;
+  width:calc(100% - 20px);
+  height:12px;
+  background: repeating-linear-gradient(
+    45deg,
+    #6b2fb0 0px, #6b2fb0 6px,
+    #ff6b8b 6px, #ff6b8b 12px
+  );
+  border-radius:4px 4px 0 0;
+  opacity:0.75;
+}
+@keyframes unfoldPaper{ from{ transform:scaleY(.01); opacity:0 } to{ transform:scaleY(1); opacity:1 } }
+.finalMsg{ z-index:3; margin-top:12px; font-size:14px; color:#fff; padding:10px 18px; border-radius:6px; animation: finalGlow 800ms ease forwards; }
+@keyframes finalGlow { 0%{ opacity:0; transform:scale(.96); filter:blur(1px) } 100%{ opacity:1; transform:scale(1); text-shadow:0 0 12px rgba(255,100,140,0.9) } }
+
+/* Floating sparkles */
+.sparkle-paper{ position:absolute; width:4px; height:4px; background:rgba(255,255,255,0.85); border-radius:50%; animation: paperSparkle 1.6s ease-out forwards; pointer-events:none; }
+@keyframes paperSparkle{ 0%{ transform:translateY(0) scale(0.5); opacity:1; } 100%{ transform:translateY(-40px) scale(1.2); opacity:0; } }
+
+/* Floating emojis */
+.emoji-bg{ position:fixed; inset:0; pointer-events:none; z-index:0; }
+.emoji{ position:absolute; font-size:20px; opacity:0.9; transform-origin:center; animation: emoFloat linear infinite; }
+@keyframes emoFloat { 0%{ transform: translateY(0) } 100%{ transform: translateY(-80vh) rotate(60deg); opacity:0; } }
+
+/* Confetti */
+#confetti{
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  pointer-events:none;
+  z-index:1;
+}
+
+/* Stars */
+#stars{
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  pointer-events:none;
+  z-index:0;
+}
+</style>
+</head>
+<body>
+
+<div class="emoji-bg" id="emojiBg"></div>
+<canvas id="stars"></canvas>
+<canvas id="confetti"></canvas>
+
+<div class="center">
+  <h1 id="intro" class="typewriter-glow"></h1><span class="cursor" id="cursor">_</span>
+  <button id="enterBtn">Enter</button>
+  <div id="scene"></div>
+</div>
+
+<script>
+const intro = document.getElementById('intro');
+const enterBtn = document.getElementById('enterBtn');
+const scene = document.getElementById('scene');
+const emojiBg = document.getElementById('emojiBg');
+
+const EMOJI_SET = ['🎈','💖','✨','🎂','💌','💫','🥰','💜','⭐'];
+
+let idx=0;
+const introText="💫 Happy Birthday My Dearest 💫";
+function typeIntro(){
+  if(idx<introText.length){
+    intro.textContent+=introText.charAt(idx);
+    idx++;
+    setTimeout(typeIntro,120);
+  } else enterBtn.style.display='inline-block';
+}
+typeIntro();
+
+enterBtn.addEventListener('click',()=>{
+  enterBtn.style.display='none';
+  showCake();
+});
+
+function spawnEmojiOnce(delay = 0){
+  setTimeout(()=>{
+    const el=document.createElement('div');
+    el.className='emoji';
+    el.textContent=EMOJI_SET[Math.floor(Math.random()*EMOJI_SET.length)];
+    el.style.left=(6+Math.random()*88)+'%';
+    el.style.top=(70+Math.random()*28)+'%';
+    const dur=10+Math.random()*12;
+    el.style.animationDuration=dur+'s';
+    emojiBg.appendChild(el);
+    setTimeout(()=> el.remove(), (dur*1000)+800);
+  }, delay);
+}
+for(let i=0;i<4;i++) spawnEmojiOnce(i*200);
+setInterval(()=> spawnEmojiOnce(),2000);
+
+/* ---------- Stars ---------- */
+function initStars(){
+  const canvas = document.getElementById('stars');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const ctx = canvas.getContext('2d');
+
+  const stars = [];
+  for(let i=0;i<120;i++){
+    stars.push({
+      x: Math.random()*canvas.width,
+      y: Math.random()*canvas.height,
+      r: Math.random()*2+0.5,
+      alpha: Math.random(),
+      dAlpha: Math.random()*0.02+0.005
+    });
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    stars.forEach(s=>{
+      ctx.beginPath();
+      ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+      ctx.fillStyle = `rgba(255,255,255,${s.alpha})`;
+      ctx.fill();
+      s.alpha += s.dAlpha;
+      if(s.alpha >1 || s.alpha<0) s.dAlpha*=-1;
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+}
+initStars();
+window.addEventListener('resize',()=>{ 
+  const canvas = document.getElementById('stars');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+
+/* ---------- Cake ---------- */
+function showCake(){
+scene.innerHTML=`
+<div class="cake">
+  <div class="tier top">
+    <div class="candle" style="left:18px"><div class="flame"></div></div>
+    <div class="candle" style="left:46px"><div class="flame"></div></div>
+    <div class="candle" style="left:74px"><div class="flame"></div></div>
+  </div>
+  <div class="tier middle"></div>
+  <div class="tier bottom"></div>
+</div>
+<button id="blowBtn">Blow the Candles 🎂</button>
+`;
+document.getElementById('blowBtn').addEventListener('click',blowCandles);
+}
+
+function blowCandles(){
+document.querySelectorAll('.flame').forEach(f=>f.remove());
+const topTier=document.querySelector('.tier.top');
+const smoke=document.createElement('div'); smoke.className='smoke'; smoke.innerHTML='<div></div><div></div>';
+topTier.appendChild(smoke);
+
+// trigger confetti and letter after smoke
+setTimeout(()=>{
+    showLetter();
+    startConfetti(); // 🎉 confetti now appears
+},2800);
+}
+
+/* ---------- Confetti ---------- */
+function startConfetti(){
+  const canvas = document.getElementById('confetti');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const ctx = canvas.getContext('2d');
+  const confetti = [];
+  for(let i=0;i<120;i++){
+    confetti.push({
+      x: Math.random()*canvas.width,
+      y: Math.random()*canvas.height,
+      r: 2+Math.random()*4,
+      d: Math.random()*10+2,
+      color: `hsl(${Math.random()*360},70%,60%)`,
+      tilt: Math.random()*10-5
+    });
+  }
+  let angle = 0;
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    confetti.forEach(c=>{
+      ctx.beginPath();
+      ctx.fillStyle = c.color;
+      ctx.fillRect(c.x + c.tilt, c.y, c.r, c.r);
+      c.x += Math.sin(angle) * 0.5;
+      c.y += 1 + Math.cos(angle+c.d) * 0.5;
+      if(c.y > canvas.height) c.y = -10;
+      if(c.x > canvas.width) c.x = 0;
+      if(c.x < 0) c.x = canvas.width;
+    });
+    angle += 0.01;
+    requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+/* ---------- Letter ---------- */
+const letterText=`My dear Samin,
+My baby, my pookie, my honey, my darling Happiest Birthday to you. Just like this birthday I wanna be with you in all your future birthdays. My piece of heart I wish you success in life (of course with me). I wanna be with you for the rest of my life. This is just a small gift from me. You deserve everything. You deserve the whole world. I want you to be my Mehram, my husband, the father of my children. I want to be with you for eternity(threat). 
+I’m so glad you were born. You are a star. The world seems so bright with you.
+Thank you for being such an amazing person.Thank you for being kind and empathetic. Thank you for being you. Thank you for loving me. Thank you for being Samin.
+I love you my Darling.
+And again.
+Many many Happy Returns of The Day`;
+
+function spawnPaperSparkle(el){
+  const s=document.createElement('div');
+  s.className='sparkle-paper';
+  el.appendChild(s);
+  setTimeout(()=> s.remove(),1600);
+}
+
+function showLetter(){
+  scene.innerHTML='';
+  const wrap=document.createElement('div');
+  wrap.className='paperWrap';
+  const paper=document.createElement('div');
+  paper.className='paper';
+  const washi=document.createElement('div'); washi.className='washi';
+  paper.appendChild(washi);
+  wrap.appendChild(paper);
+  scene.appendChild(wrap);
+
+  typeTextWithPaperSparkles(letterText,paper,70);
+}
+
+/* ---------- Typewriter Letter + Fold ---------- */
+function typeTextWithPaperSparkles(text, el, speed=80){
+  el.textContent='';
+  const sentences=text.split(/(\.|\?|!)/g).map((s,i,a)=> s + (a[i*2+1]||''));
+  let sentIndex=0;
+  
+  function typeSentence(){
+    if(sentIndex>=sentences.length){
+      setTimeout(()=>{
+        const finalMsg = document.createElement('div');
+        finalMsg.className='finalMsg';
+        finalMsg.textContent = 'Yours forever ❤️';
+        scene.appendChild(finalMsg);
+
+        const foldBtn = document.createElement('button');
+        foldBtn.textContent = 'Fold Letter 📜';
+        foldBtn.style.marginTop='12px';
+        foldBtn.style.cursor='pointer';
+        foldBtn.style.fontFamily='"Press Start 2P"';
+        foldBtn.style.padding='8px 12px';
+        foldBtn.style.background='rgba(255,255,255,0.05)';
+        foldBtn.style.border='2px solid #fff';
+        foldBtn.style.borderRadius='6px';
+        foldBtn.style.color='#fff';
+        foldBtn.addEventListener('click',()=> foldPaper(el, foldBtn, finalMsg));
+        scene.appendChild(foldBtn);
+
+      }, 800);
+      return;
+    }
+
+    const sentence=sentences[sentIndex].trim();
+    let i=0;
+    function typeChar(){
+      if(i<sentence.length){
+        el.textContent+=sentence.charAt(i);
+        if(Math.random()<0.08){ spawnPaperSparkle(el); }
+        i++; setTimeout(typeChar,speed);
+      } else {
+        const emoji=EMOJI_SET[Math.floor(Math.random()*EMOJI_SET.length)];
+        el.textContent+=' '+emoji+' ';
+        spawnPaperSparkle(el);
+        sentIndex++; setTimeout(typeSentence,speed*4);
+      }
+    }
+    typeChar();
+  }
+  typeSentence();
+}
+
+function foldPaper(paperEl, btnEl, finalMsg){
+  paperEl.style.transition = 'transform 1s ease, opacity 1s ease';
+  paperEl.style.transform = 'scaleY(0) rotateX(90deg)';
+  paperEl.style.opacity = '0';
+  btnEl.style.display = 'none';
+  if(finalMsg) finalMsg.style.display='none';
+}
+</script>
+</body>
+</html>
